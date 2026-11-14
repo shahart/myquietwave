@@ -15,6 +15,30 @@ test('calculates local calendar dates without UTC day rollover', () => {
     assert.equal(context.getShabbatRangeEnd(new Date(2026, 8, 26, 0, 15)), '2026-10-03');
 });
 
+test('marks candle lighting past only after its calendar day ends', () => {
+    const RealDate = Date;
+    class TestDate extends RealDate {
+        constructor(...args) {
+            super(...(args.length ? args : ['2026-09-18T20:00:00+03:00']));
+        }
+
+        static now() {
+            return new RealDate('2026-09-18T20:00:00+03:00').getTime();
+        }
+    }
+    const context = createBrowserContext({ Date: TestDate });
+    loadScript(context, 'js/zmanim.js');
+
+    assert.equal(
+        context.formatShabbatTime({ date: '2026-09-18T18:20:00+03:00', hebrew: 'הדלקת נרות' }, true, true),
+        'הדלקת נרות 18:20',
+    );
+    assert.equal(
+        context.formatShabbatTime({ date: '2026-09-17T18:20:00+03:00', hebrew: 'הדלקת נרות' }, true, true),
+        'זמן עבר הדלקת נרות 18:20',
+    );
+});
+
 test('calculates the two-chapters-per-day Nach Yomi cycle from 22 Tishri', () => {
     const context = createBrowserContext();
     loadScript(context, 'js/zmanim.js');

@@ -22,9 +22,14 @@ function getShabbatRangeEnd(date = new Date()) {
     return getLocalDateString(end);
 }
 
-function formatShabbatTime(item, includeLabel) {
+function formatShabbatTime(item, includeLabel, compareDateOnly = false) {
     const time = item.date.split('T')[1].substring(0, 5);
-    const pastPrefix = new Date(item.date) <= new Date() ? "זמן עבר " : "";
+    const itemDate = new Date(item.date);
+    const now = new Date();
+    const isPast = compareDateOnly
+        ? getLocalDateString(itemDate) < getLocalDateString(now)
+        : itemDate <= now;
+    const pastPrefix = isPast ? "זמן עבר " : "";
     return pastPrefix + (includeLabel ? item.hebrew + " " : "") + time;
 }
 
@@ -285,10 +290,10 @@ async function calc() {
                 }
                 else if (data.items[i].category === 'candles') {
                     if (document.getElementById('lighting').innerHTML === '') {
-                        document.getElementById('lighting').innerHTML = formatShabbatTime(data.items[i], true);
+                        document.getElementById('lighting').innerHTML = formatShabbatTime(data.items[i], true, true);
                     }
                     else {
-                        document.getElementById('lighting').innerHTML += "/ " + formatShabbatTime(data.items[i], false);
+                        document.getElementById('lighting').innerHTML += "/ " + formatShabbatTime(data.items[i], false, true);
                     }
                 }
                 else if (data.items[i].category === 'roshchodesh') {

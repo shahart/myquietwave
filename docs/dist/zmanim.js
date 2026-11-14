@@ -19,9 +19,12 @@ function getShabbatRangeEnd(date = /* @__PURE__ */ new Date()) {
   end.setDate(end.getDate() + 7);
   return getLocalDateString(end);
 }
-function formatShabbatTime(item, includeLabel) {
+function formatShabbatTime(item, includeLabel, compareDateOnly = false) {
   const time = item.date.split("T")[1].substring(0, 5);
-  const pastPrefix = new Date(item.date) <= /* @__PURE__ */ new Date() ? "\u05D6\u05DE\u05DF \u05E2\u05D1\u05E8 " : "";
+  const itemDate = new Date(item.date);
+  const now = /* @__PURE__ */ new Date();
+  const isPast = compareDateOnly ? getLocalDateString(itemDate) < getLocalDateString(now) : itemDate <= now;
+  const pastPrefix = isPast ? "\u05D6\u05DE\u05DF \u05E2\u05D1\u05E8 " : "";
   return pastPrefix + (includeLabel ? item.hebrew + " " : "") + time;
 }
 const nachBooks = [
@@ -251,9 +254,9 @@ async function calc() {
           }
         } else if (data.items[i].category === "candles") {
           if (document.getElementById("lighting").innerHTML === "") {
-            document.getElementById("lighting").innerHTML = formatShabbatTime(data.items[i], true);
+            document.getElementById("lighting").innerHTML = formatShabbatTime(data.items[i], true, true);
           } else {
-            document.getElementById("lighting").innerHTML += "/ " + formatShabbatTime(data.items[i], false);
+            document.getElementById("lighting").innerHTML += "/ " + formatShabbatTime(data.items[i], false, true);
           }
         } else if (data.items[i].category === "roshchodesh") {
           let parts = data.items[i].date.split("-");
