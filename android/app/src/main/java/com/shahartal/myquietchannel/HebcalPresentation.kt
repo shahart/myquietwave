@@ -208,6 +208,7 @@ internal object HebcalPresentation {
         return items.firstOrNull { item ->
             item.category == "holiday" &&
                 item.subcat == "major" &&
+                item.yomtov &&
                 item.date.substringBefore('T') == nextSaturday.toString()
         }
     }

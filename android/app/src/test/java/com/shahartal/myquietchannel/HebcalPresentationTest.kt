@@ -210,7 +210,7 @@ class HebcalPresentationTest {
             title = "Sukkot I",
             subcat = "major",
             date = "2026-09-26",
-        )
+        ).copy(yomtov = true)
 
         assertEquals(
             holiday,
@@ -233,7 +233,7 @@ class HebcalPresentationTest {
                 haftarah = "Zechariah 14:1-21",
                 firstReading = "Leviticus 22:26-23:44",
             ),
-        )
+        ).copy(yomtov = true)
 
         val found = HebcalPresentation.majorHolidayOnNextSaturday(
             listOf(holiday),

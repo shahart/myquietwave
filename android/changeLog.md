@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.14
+
+fix חנוכה ב׳ נרות as next parasha instead of וישב
+
+## 2.13
+
+Add על ההפטרה link
+
+## 2.12
+
+fix wrong haftarah display label, the link is already fine
+
+## 2.11
+
 ## 2.1
 
 Add Nach Yomi 2 chapters

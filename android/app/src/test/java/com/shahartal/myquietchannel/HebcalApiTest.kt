@@ -171,6 +171,31 @@ class HebcalApiTest {
     }
 
     @Test
+    fun hanukkahSaturdayEveningDoesNotReplaceTheParasha() = runBlocking {
+        val fixture = requireNotNull(javaClass.getResourceAsStream("/hanuka.json")) {
+            "Expected android/app/sampledata/hanuka.json on the unit test classpath"
+        }.bufferedReader().use { it.readText() }
+        server.enqueue(jsonResponse(fixture))
+        val repository = NetworkHebcalRepository(
+            RetrofitInstance.createApi(server.url("/").toString())
+        )
+
+        val hebcal = repository.parasha(LocalDate.of(2026, 12, 1))
+        val currentItems = hebcal.items.filterNot {
+            HebcalPresentation.isPastDailyCalendarItem(it, LocalDate.of(2026, 12, 1))
+        }
+        val parasha = currentItems.single { it.category == "parashat" }
+        val holidayOverride = HebcalPresentation.majorHolidayOnNextSaturday(
+            currentItems,
+            LocalDate.of(2026, 12, 1),
+        )
+
+        assertEquals("פרשת וישב", parasha.hebrew)
+        assertNull(holidayOverride)
+        assertEquals("/shabbat?cfg=json&city=IL-Jerusalem&ue=off&start=2026-12-01&end=2026-12-08", server.takeRequest().path)
+    }
+
+    @Test
     fun shabbatRequestsTheUpcomingWeekInsteadOfTheElapsedOne() = runBlocking {
         repeat(3) { server.enqueue(jsonResponse(shabbatPayload)) }
         val repository = NetworkHebcalRepository(
