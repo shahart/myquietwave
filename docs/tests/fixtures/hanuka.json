@@ -1,0 +1,98 @@
+{
+  "title": "Hebcal Jerusalem December 2026",
+  "date": "2026-11-30T05:00:34.905Z",
+  "version": "v1.30.1",
+  "location": {
+    "title": "Jerusalem, Israel",
+    "city": "Jerusalem",
+    "tzid": "Asia/Jerusalem",
+    "latitude": 31.76904,
+    "longitude": 35.21633,
+    "cc": "IL",
+    "country": "Israel",
+    "elevation": 786,
+    "admin1": "Jerusalem",
+    "asciiname": "Jerusalem",
+    "geo": "geoname",
+    "geonameid": 281184
+  },
+  "range": {
+    "start": "2026-12-04",
+    "end": "2026-12-05"
+  },
+  "items": [
+    {
+      "title": "Chanukah: 1 Candle",
+      "date": "2026-12-04T15:59:00+02:00",
+      "category": "holiday",
+      "subcat": "major",
+      "hebrew": "חנוכה: א׳ נר",
+      "link": "https://hebcal.com/h/chanukah-2026?i=on&us=js&um=api",
+      "memo": "Hanukkah, the Jewish festival of rededication. Also known as the Festival of Lights, the eight-day festival is observed by lighting the candles of a hanukkiah (menorah)"
+    },
+    {
+      "title": "Candle lighting: 15:59",
+      "date": "2026-12-04T15:59:00+02:00",
+      "category": "candles",
+      "title_orig": "Candle lighting",
+      "hebrew": "הדלקת נרות",
+      "memo": "Parashat Vayeshev"
+    },
+    {
+      "title": "Parashat Vayeshev",
+      "date": "2026-12-05",
+      "hdate": "25 Kislev 5787",
+      "category": "parashat",
+      "hebrew": "פרשת וישב",
+      "leyning": {
+        "1": "Genesis 37:1-37:11",
+        "2": "Genesis 37:12-37:22",
+        "3": "Genesis 37:23-37:36",
+        "4": "Genesis 38:1-38:30",
+        "5": "Genesis 39:1-39:6",
+        "6": "Genesis 39:7-39:23",
+        "7": "Genesis 40:1-40:23",
+        "torah": "Genesis 37:1-40:23; Numbers 7:1-17",
+        "haftarah": "Zechariah 2:14-4:7 | Chanukah Day 1 (on Shabbat)",
+        "maftir": "Numbers 7:1-7:17 | Chanukah Day 1 (on Shabbat)",
+        "triennial": {
+          "1": "Genesis 38:1-38:5",
+          "2": "Genesis 38:6-38:11",
+          "3": "Genesis 38:12-38:14",
+          "4": "Genesis 38:15-38:19",
+          "5": "Genesis 38:20-38:23",
+          "6": "Genesis 38:24-38:26",
+          "7": "Genesis 38:27-38:30",
+          "maftir": "Numbers 7:1-7:17"
+        }
+      },
+      "link": "https://hebcal.com/s/5787i/9?us=js&um=api",
+      "memo": "Vayeshev (“He Settled”) begins the story of Joseph, describing his rivalry with his brothers, slavery in Egypt, and imprisonment after his master’s wife frames him in response to Joseph’s refusal of her advances. It also contains the story of Tamar, her husbands, and her father-in-law, Judah."
+    },
+    {
+      "title": "Mevarchim Chodesh Tevet",
+      "date": "2026-12-05",
+      "hdate": "25 Kislev 5787",
+      "category": "mevarchim",
+      "title_orig": "Shabbat Mevarchim Chodesh Tevet",
+      "hebrew": "מברכים חודש טבת",
+      "memo": "Molad Tevet: Wednesday, 11:11 and 4 chalakim"
+    },
+    {
+      "title": "Chanukah: 2 Candles",
+      "date": "2026-12-05T17:14:00+02:00",
+      "category": "holiday",
+      "subcat": "major",
+      "hebrew": "חנוכה: ב׳ נרות",
+      "link": "https://hebcal.com/h/chanukah-2026?i=on&us=js&um=api",
+      "memo": "Hanukkah, the Jewish festival of rededication. Also known as the Festival of Lights, the eight-day festival is observed by lighting the candles of a hanukkiah (menorah)"
+    },
+    {
+      "title": "Havdalah: 17:14",
+      "date": "2026-12-05T17:14:00+02:00",
+      "category": "havdalah",
+      "title_orig": "Havdalah",
+      "hebrew": "הבדלה"
+    }
+  ]
+}

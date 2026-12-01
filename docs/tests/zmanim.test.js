@@ -1,5 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 
 const { createBrowserContext, loadScript } = require('./helpers/load-script');
 const { createDocument } = require('./helpers/fake-dom');
@@ -197,4 +199,53 @@ test('renders major holiday readings that fall on the next Saturday', async () =
     assert.equal(document.getElementById('roshchodesh').innerHTML, '');
     assert.equal(document.getElementById('fast').innerHTML, '');
     assert.match(document.getElementById('haftarahConnectionDisabledReason').textContent, /סוכות יום א׳/);
+});
+
+test('renders Vayeshev from the saved Jerusalem Hanukkah response', async () => {
+    const document = createDocument({ locationSelect: 'IL-Jerusalem' });
+    const RealDate = Date;
+    class TestDate extends RealDate {
+        constructor(...args) {
+            super(...(args.length ? args : ['2026-12-01T12:00:00+02:00']));
+        }
+
+        static now() {
+            return new RealDate('2026-12-01T12:00:00+02:00').getTime();
+        }
+    }
+    const fixture = JSON.parse(fs.readFileSync(
+        path.join(__dirname, 'fixtures', 'hanuka.json'),
+        'utf8',
+    ));
+    const requestedUrls = [];
+    const context = createBrowserContext({
+        Date: TestDate,
+        alert: () => {},
+        document,
+        fetch: async url => {
+            requestedUrls.push(url);
+            if (url.includes('/zmanim?')) {
+                return { json: async () => ({
+                    location: { title: 'Jerusalem, Israel' },
+                    times: {
+                        sunrise: '2026-12-01T06:25:00+02:00',
+                        sunset: '2026-12-01T16:39:00+02:00',
+                    },
+                }) };
+            }
+            if (url.includes('/shabbat?')) return { json: async () => fixture };
+            return { json: async () => ({ items: [] }) };
+        },
+        localStorage: { setItem: () => {} },
+        Storage: function Storage() {},
+    });
+
+    loadScript(context, 'js/utils.js');
+    loadScript(context, 'js/haftarah.js');
+    loadScript(context, 'js/zmanim.js');
+    await context.calc();
+
+    assert.equal(document.getElementById('parasha').innerHTML, 'פרשת וישב');
+    assert.match(requestedUrls[1], /shabbat\?cfg=json&city=IL-Jerusalem&ue=on/);
+    assert.equal(fixture.items.find(item => item.hebrew === 'חנוכה: ב׳ נרות').date, '2026-12-05T17:14:00+02:00');
 });
