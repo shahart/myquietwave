@@ -506,7 +506,7 @@ class MainActivity : ComponentActivity() {
 
                                 textViewClock6rosh.text = textViewClock6rosh.text.toString() +
                                     ParashaPresentation.calendarEvent(it.hebrew, it.date) + "\n"
-                                val roshchodeshDate = it.date;
+                                val roshchodeshDate = it.date.substringBefore('T');
                                 if (Utils.isBefore(roshchodeshDate)) {
                                     textViewClock6rosh.text = "";
                                 } else {
@@ -532,11 +532,11 @@ class MainActivity : ComponentActivity() {
                                 memo = ParashaPresentation.appendMemo(memo, it.hebrew, it.memo)
                             }
                             else if (it.category == "holiday") {
-                                val holidayDate = it.date
+                                val holidayDate = it.date.substringBefore('T')
                                 if (! Utils.isBefore(holidayDate)) {
 
                                     textViewClock7special.text = textViewClock7special.text.toString() + "\n" +
-                                        ParashaPresentation.calendarEvent(it.hebrew, it.date)
+                                        ParashaPresentation.calendarEvent(it.hebrew, holidayDate)
 
                                     memo = ParashaPresentation.appendMemo(memo, it.hebrew, it.memo)
 

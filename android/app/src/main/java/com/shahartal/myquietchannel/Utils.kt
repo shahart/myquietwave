@@ -58,7 +58,7 @@ object Utils {
         catch (e: Exception) {
             Firebase.crashlytics.log("WARN. isBefore. Date " + date + " is not in the correct format " + e.toString()) // saw length=1; index=2
             Firebase.crashlytics.recordException(e)
-            return true
+            return false
         }
         return true
     }

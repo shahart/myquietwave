@@ -23,8 +23,8 @@ android {
         minSdk = 26
         targetSdk = 37
 
-        versionCode = 85
-        versionName = "2.14"
+        versionCode = 86
+        versionName = "2.15"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -62,6 +62,8 @@ android {
     buildFeatures {
         compose = true
     }
+
+    sourceSets["test"].resources.srcDir("sampledata")
 }
 
 kotlin {
@@ -122,4 +124,6 @@ dependencies {
             because("Gms library depends on outdated androidx fragment")
         }
     }
+
+    androidTestImplementation(platform(libs.androidx.compose.bom))
 }

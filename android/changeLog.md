@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.15
+
+Render Hanuka days in the next week special dates section: stupid defect, missing .substringBefore('T')
+
 ## 2.14
 
 fix חנוכה ב׳ נרות as next parasha instead of וישב
