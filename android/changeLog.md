@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2
+
+Radio offline support
+
 ## 2.15
 
 Render Hanuka days in the next week special dates section: stupid defect, missing .substringBefore('T')

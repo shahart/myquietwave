@@ -78,6 +78,8 @@
 
     <string name="notif_text_5">እስከሚቀጥለው ዜና ድረስ ዝም ይላል</string>
     <string name="notif_text_radio_stopped">እስከሚቀጥለው ዜና ድረስ ዝም ይላል</string>
+    <string name="radio_offline">ከመስመር ውጭ። ኢንተርኔት ሲመለስ ሬዲዮው እንደገና ይሞክራል።</string>
+    <string name="radio_reconnecting">ኢንተርኔት ተመልሷል። ከሬዲዮ ጋር እንደገና በመገናኘት ላይ…</string>
 <!--    <string name="notif_text_radio_stopped">The radio app is not playing anymore, you should replay it. As a default, the selected GLZ station will be used</string>-->
     <!--    <string name="notif_text_6">Playing the current news</string>-->
 

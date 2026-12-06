@@ -31,6 +31,8 @@
             </div>
         </section>
 
+        <p id="networkStatus" class="radio-offline" role="status" aria-live="polite" hidden></p>
+
         <section class="layout grid two-up">
             <article class="card strong">
                 <h2>שידור</h2>
@@ -57,6 +59,8 @@
                         <button id="listenNowButton" class="buttonRadio" type="button">שמע כבר עכשיו וללא הפסקה</button>
                     </div>
                 </div>
+                <audio id="radioAudio" controls preload="none" aria-label="נגן רדיו" hidden></audio>
+                <p id="radioNetworkStatus" class="radio-offline" role="status" aria-live="polite" hidden></p>
                 <br>
                 <div class="hero-meta" aria-live="polite">
                     <div class="meta-row">
@@ -420,6 +424,7 @@
     <script src="dist/zmanim.js"></script>
     <script src="dist/date-time.js"></script>
     <script src="dist/radio.js"></script>
+    <script src="dist/offline.js"></script>
     <script src="dist/app.js"></script>
 </body>
 </html>

@@ -7,6 +7,7 @@ const entries = [
     'zmanim',
     'date-time',
     'radio',
+    'offline',
     'app',
 ];
 

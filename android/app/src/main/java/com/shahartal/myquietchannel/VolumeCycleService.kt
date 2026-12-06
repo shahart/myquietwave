@@ -6,6 +6,10 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
 import android.content.Intent
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
+import android.net.NetworkRequest
 import android.media.AudioManager
 import android.media.MediaPlayer
 import android.os.IBinder
@@ -51,6 +55,10 @@ class VolumeCycleService : Service() {
     private var origVolume = 0
 
     private var mediaPlayer: MediaPlayer? = null
+    @Volatile private var networkOnline = false
+    private var networkCallback: ConnectivityManager.NetworkCallback? = null
+    private var lastRadioAttemptMs: Long? = null
+    private var radioOfflineShown = false
 
     private lateinit var mainPendingIntent: PendingIntent
 
@@ -62,6 +70,7 @@ class VolumeCycleService : Service() {
         startSeconds = ZonedDateTime.now(ZoneId.systemDefault()).second
 
         createNotificationChannel()
+        registerNetworkCallback()
 
         mainPendingIntent = requireNotNull(TaskStackBuilder.create(this).run {
             addNextIntentWithParentStack(Intent(this@VolumeCycleService, MainActivity::class.java))
@@ -75,6 +84,37 @@ class VolumeCycleService : Service() {
                 text = getString(R.string.notif_text_1),
             ),
         )
+    }
+
+    private fun registerNetworkCallback() {
+        val connectivityManager = getSystemService(ConnectivityManager::class.java)
+        networkOnline = hasValidatedInternet(connectivityManager)
+        val callback = object : ConnectivityManager.NetworkCallback() {
+            override fun onAvailable(network: Network) {
+                networkOnline = hasValidatedInternet(connectivityManager)
+            }
+
+            override fun onCapabilitiesChanged(network: Network, capabilities: NetworkCapabilities) {
+                networkOnline = capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
+                    capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+            }
+
+            override fun onLost(network: Network) {
+                networkOnline = hasValidatedInternet(connectivityManager)
+            }
+        }
+        networkCallback = callback
+        connectivityManager.registerNetworkCallback(
+            NetworkRequest.Builder().addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET).build(),
+            callback,
+        )
+    }
+
+    private fun hasValidatedInternet(manager: ConnectivityManager): Boolean {
+        val network = manager.activeNetwork ?: return false
+        val capabilities = manager.getNetworkCapabilities(network) ?: return false
+        return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
+            capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
     }
 
     private fun buildNotification(
@@ -111,14 +151,7 @@ class VolumeCycleService : Service() {
             Log.e("myquietwave", "getMediaPlayer. Failed to stream from $stationUrl.", e)
             Firebase.crashlytics.log("ERROR. getMediaPlayer. Failed to stream from $stationUrl$e")
             Firebase.crashlytics.recordException(e)
-            getSystemService(NotificationManager::class.java).notify(
-                NOTIFICATION_ID,
-                buildNotification(
-                    text = "Failed to stream from $stationUrl. $e",
-                    ongoing = false,
-                    onlyAlertOnce = false,
-                ),
-            )
+            updateNotification(getString(R.string.radio_offline))
             player.release()
             null
         }
@@ -126,6 +159,7 @@ class VolumeCycleService : Service() {
 
     private fun startStation(url: String) {
         releaseMediaPlayer()
+        lastRadioAttemptMs = android.os.SystemClock.elapsedRealtime()
         mediaPlayer = getMediaPlayer(url)
         mediaPlayer?.start()
     }
@@ -176,13 +210,13 @@ class VolumeCycleService : Service() {
             Log.i("myquietwave", "VolumeCycleService settings: Station ${station.displayName} NewsDuration $newsDuration currentHour ${now.hour}")
 
             if (radioPlayer) {
-                startStationIfNeeded(station)
-                updateNotification(text = null)
+                updateRadioPlayback(station)
             }
             
             while (isActive) {
                 if (radioPlayer) {
-                    delay(500)
+                    delay(1_000)
+                    updateRadioPlayback(station)
                     continue
                 }
 
@@ -341,6 +375,9 @@ class VolumeCycleService : Service() {
         )
 
         job?.cancel()
+        networkCallback?.let {
+            getSystemService(ConnectivityManager::class.java).unregisterNetworkCallback(it)
+        }
         serviceScope.coroutineContext[Job]?.cancel()
         releaseMediaPlayer()
         super.onDestroy()
@@ -348,6 +385,30 @@ class VolumeCycleService : Service() {
         startHour = -1
         startSeconds = 0
         getSystemService(NotificationManager::class.java).cancel(NOTIFICATION_ID)
+    }
+
+    private fun updateRadioPlayback(station: Station) {
+        val isPlaying = mediaPlayer?.isPlaying == true || isAudioPlaying()
+        if (!networkOnline) {
+            if (!radioOfflineShown) {
+                releaseMediaPlayer()
+                updateNotification(getString(R.string.radio_offline))
+            }
+            radioOfflineShown = true
+            return
+        }
+
+        if (radioOfflineShown) {
+            updateNotification(getString(R.string.radio_reconnecting))
+            radioOfflineShown = false
+        }
+
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (RadioRetryPolicy.shouldRetry(networkOnline, isPlaying, now, lastRadioAttemptMs)) {
+            startStation(station.streamUrl)
+            if (mediaPlayer == null) radioOfflineShown = true
+        }
+        if (mediaPlayer?.isPlaying == true) updateNotification(text = null)
     }
 
     override fun onBind(intent: Intent?): IBinder? = null

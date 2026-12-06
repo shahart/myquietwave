@@ -2,6 +2,13 @@ let myWindow;
 let countdownInterval;
 let nowPlayingInterval;
 let isRadioPending = false;
+let continuousRadioActive = false;
+let radioUserPaused = false;
+let radioRetryTimeout = null;
+let lastRadioAttemptMs = null;
+let radioNetworkListenersRegistered = false;
+let ignoreNextRadioPause = false;
+const RADIO_RETRY_INTERVAL_MS = 10_000;
 
 function fetchOnAirXml(station) {
   const target = "http://glzxml.blob.core.windows.net/dalet/" + station + "-onair/onair.xml";
@@ -70,33 +77,138 @@ function whatsNext() {
     fetchAndShowNowPlaying("glglz", true);
 }
 
+function shouldRetryRadio(isOnline, isPaused, nowMs, lastAttemptMs) {
+  return isOnline && !isPaused &&
+    (lastAttemptMs === null || nowMs - lastAttemptMs >= RADIO_RETRY_INTERVAL_MS);
+}
+
+function setRadioOfflineMessage(message) {
+  const status = document.getElementById("radioNetworkStatus");
+  status.textContent = message;
+  status.hidden = !message;
+}
+
+function scheduleRadioRetry(delayMs = RADIO_RETRY_INTERVAL_MS) {
+  if (!continuousRadioActive || radioUserPaused || radioRetryTimeout !== null) return;
+  radioRetryTimeout = setTimeout(() => {
+    radioRetryTimeout = null;
+    retryContinuousRadio();
+  }, delayMs);
+}
+
+function retryContinuousRadio() {
+  if (!continuousRadioActive || radioUserPaused) return;
+  if (navigator.onLine === false) {
+    setRadioOfflineMessage("Offline. Radio will retry when internet returns.");
+    return;
+  }
+  const now = Date.now();
+  if (!shouldRetryRadio(true, false, now, lastRadioAttemptMs)) {
+    scheduleRadioRetry(lastRadioAttemptMs + RADIO_RETRY_INTERVAL_MS - now);
+    return;
+  }
+  const audio = document.getElementById("radioAudio");
+  const isRetry = lastRadioAttemptMs !== null;
+  lastRadioAttemptMs = now;
+  if (isRetry) {
+    ignoreNextRadioPause = !audio.paused;
+    audio.load();
+  }
+  audio.play().catch(() => {
+    setRadioOfflineMessage("Offline or stream unavailable. Radio will keep retrying.");
+    scheduleRadioRetry();
+  });
+}
+
+function stopContinuousRadio() {
+  continuousRadioActive = false;
+  radioUserPaused = false;
+  clearTimeout(radioRetryTimeout);
+  radioRetryTimeout = null;
+  const audio = document.getElementById("radioAudio");
+  audio.pause();
+  audio.removeAttribute("src");
+  audio.hidden = true;
+  document.getElementById("listenNowButton").textContent = "שמע כבר עכשיו וללא הפסקה";
+  document.getElementById("status").textContent = "Stopped";
+  setRadioOfflineMessage("");
+  document.getElementById("now-title").textContent = "";
+  document.getElementById("next-title").textContent = "";
+  stopNowPlaying();
+}
+
 function listenNow() {
-  isRadioPending = false;
+  if (continuousRadioActive) {
+    if (radioUserPaused) {
+      radioUserPaused = false;
+      retryContinuousRadio();
+    } else {
+      stopContinuousRadio();
+    }
+    return;
+  }
   if (myWindow && !myWindow.closed) {
     alert("A window is already open. Close it first.");
     return;
   }
+  isRadioPending = false;
+  continuousRadioActive = true;
+  radioUserPaused = false;
+  lastRadioAttemptMs = null;
+  const audio = document.getElementById("radioAudio");
+  audio.hidden = false;
+  audio.src = document.getElementById("stationSelect").value;
+  document.getElementById("listenNowButton").textContent = "עצור רדיו";
+  document.getElementById("status").textContent = "Connecting";
   showGlglzNowPlaying();
-  openWin();
-  clearInterval(countdownInterval);
-  document.getElementById("status").textContent = "Playing";
-  document.getElementById("timer").textContent = "";
-  document.getElementById("listenNowButton").disabled = true;
-  document.getElementById("radioButton").disabled = true;
-  let checkInterval = setInterval(() => {
-    if (myWindow && myWindow.closed) {
-      stopNowPlaying();
-      document.getElementById("now-title").textContent = '';
-      document.getElementById("next-title").textContent = '';
-      document.getElementById("listenNowButton").disabled = false;
-      document.getElementById("radioButton").disabled = false;
-      document.getElementById("status").textContent = "";
-      document.getElementById("timer").textContent = "";
-      clearInterval(checkInterval);
+  audio.onplaying = () => {
+    if (!continuousRadioActive) return;
+    document.getElementById("status").textContent = "Playing";
+    setRadioOfflineMessage("");
+  };
+  audio.onerror = () => {
+    if (!continuousRadioActive || radioUserPaused) return;
+    setRadioOfflineMessage(navigator.onLine === false
+      ? "Offline. Radio will retry when internet returns."
+      : "Offline or stream unavailable. Radio will keep retrying.");
+    scheduleRadioRetry();
+  };
+  audio.onstalled = () => {
+    if (continuousRadioActive && !radioUserPaused) scheduleRadioRetry();
+  };
+  audio.onpause = () => {
+    if (ignoreNextRadioPause) {
+      ignoreNextRadioPause = false;
+      return;
     }
-  }, 1000);
+    if (!continuousRadioActive || audio.ended) return;
+    radioUserPaused = true;
+    clearTimeout(radioRetryTimeout);
+    radioRetryTimeout = null;
+    document.getElementById("status").textContent = "Paused";
+  };
+  audio.onended = () => {
+    if (continuousRadioActive && !radioUserPaused) scheduleRadioRetry();
+  };
+  if (!radioNetworkListenersRegistered) {
+    window.addEventListener("offline", () => {
+      if (continuousRadioActive) {
+        setRadioOfflineMessage("Offline. Radio will retry when internet returns.");
+        document.getElementById("status").textContent = "Offline";
+      }
+    });
+    window.addEventListener("online", () => {
+      if (!continuousRadioActive || radioUserPaused) return;
+      setRadioOfflineMessage("Internet restored. Reconnecting to radio…");
+      clearTimeout(radioRetryTimeout);
+      radioRetryTimeout = null;
+      lastRadioAttemptMs = null;
+      retryContinuousRadio();
+    });
+    radioNetworkListenersRegistered = true;
+  }
+  retryContinuousRadio();
 }
-
 function sleep (time) {
   return new Promise((resolve) => setTimeout(resolve, time));
 }

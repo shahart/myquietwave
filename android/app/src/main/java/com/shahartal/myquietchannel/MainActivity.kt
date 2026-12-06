@@ -8,6 +8,9 @@ import android.app.NotificationManager
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
 import android.icu.util.Calendar
 import android.icu.util.HebrewCalendar
 import android.location.Location
@@ -185,6 +188,7 @@ class MainActivity : ComponentActivity() {
     private lateinit var editTextLocation : TextView
 
     private lateinit var radioPlayer : CheckBox
+    private var networkCallback: ConnectivityManager.NetworkCallback? = null
 
     private lateinit var firebaseAnalytics: FirebaseAnalytics
 
@@ -264,6 +268,7 @@ class MainActivity : ComponentActivity() {
 
         stationsSpinner.isEnabled = !isServiceRunning
         stationsSpinner.isClickable = !isServiceRunning
+        updateRadioNetworkStatus()
     }
 
     private fun normalizedNewsDuration(): Int = PlaybackPolicy.normalizeDuration(
@@ -403,6 +408,7 @@ class MainActivity : ComponentActivity() {
         radioPlayer.isChecked = settings.radioOnly
 
         updateServiceUi()
+        registerNetworkCallback()
 
         getSystemService(NotificationManager::class.java).cancel(VolumeCycleService.NOTIFICATION_ID)
         try {
@@ -414,6 +420,10 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onPause() {
+        networkCallback?.let {
+            getSystemService(ConnectivityManager::class.java).unregisterNetworkCallback(it)
+        }
+        networkCallback = null
         super.onPause()
 
         settingsRepository.save(
@@ -427,6 +437,37 @@ class MainActivity : ComponentActivity() {
                 scheduleText = textViewNextNews.text.toString(),
             )
         )
+    }
+
+    private fun registerNetworkCallback() {
+        val connectivityManager = getSystemService(ConnectivityManager::class.java)
+        val callback = object : ConnectivityManager.NetworkCallback() {
+            override fun onAvailable(network: Network) = refreshRadioNetworkStatus()
+            override fun onLost(network: Network) = refreshRadioNetworkStatus()
+            override fun onCapabilitiesChanged(network: Network, capabilities: NetworkCapabilities) =
+                refreshRadioNetworkStatus()
+        }
+        networkCallback = callback
+        connectivityManager.registerDefaultNetworkCallback(callback)
+        updateRadioNetworkStatus()
+    }
+
+    private fun refreshRadioNetworkStatus() {
+        runOnUiThread { updateRadioNetworkStatus() }
+    }
+
+    private fun updateRadioNetworkStatus() {
+        val statusView = binding.radioNetworkStatus
+        val shouldShow = isServiceRunning && radioPlayer.isChecked && !hasValidatedInternet()
+        statusView.visibility = if (shouldShow) View.VISIBLE else View.GONE
+    }
+
+    private fun hasValidatedInternet(): Boolean {
+        val manager = getSystemService(ConnectivityManager::class.java)
+        val network = manager.activeNetwork ?: return false
+        val capabilities = manager.getNetworkCapabilities(network) ?: return false
+        return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
+            capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
     }
 
     fun fetchDafYomi() {

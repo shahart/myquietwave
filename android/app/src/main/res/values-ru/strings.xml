@@ -44,7 +44,7 @@
     <string name="haftarah_article_source">Open source: Haftara site</string>
     <string name="haftarah_article_loading">Loading...</string>
     <string name="haftarah_article_load_failed">Unable to load the haftara article.</string>
-    
+
     <string name="share">Поделиться</string>
     <string name="rate">Оценить</string>
     <string name="share_text">Посмотрите это отличное приложение:</string>
@@ -70,6 +70,8 @@
  
     <string name="notif_text_5">Без звука до следующих новостей</string>
     <string name="notif_text_radio_stopped">Без звука до следующих новостей</string>
+    <string name="radio_offline">Нет подключения к интернету. Радио повторит попытку, когда связь восстановится.</string>
+    <string name="radio_reconnecting">Подключение к интернету восстановлено. Повторное подключение к радио…</string>
 <!--    <string name="notif_text_6">Воспроизведение текущих новостей</string>-->
  
     <string name="ue_usage">Добавьте ,ue чтобы не использовать высоту в расчётах</string>

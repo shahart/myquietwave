@@ -70,6 +70,8 @@
 
     <string name="notif_text_5">Silenciado hasta la próxima noticia</string>
     <string name="notif_text_radio_stopped">Silenciado hasta la próxima noticia</string>
+    <string name="radio_offline">Sin conexión. La radio volverá a intentarlo cuando regrese internet.</string>
+    <string name="radio_reconnecting">Internet restablecido. Reconectando la radio…</string>
     <!--    <string name="notif_text_6">Reproduciendo las noticias actuales</string>-->
 
     <string name="ue_usage">Añade ,ue para no usar elevación en los cálculos</string>

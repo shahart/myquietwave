@@ -78,6 +78,8 @@
 
     <string name="notif_text_5">Silent, till the next news</string>
     <string name="notif_text_radio_stopped">Silent, till the next news</string>
+    <string name="radio_offline">Offline. Radio will retry when internet returns.</string>
+    <string name="radio_reconnecting">Internet restored. Reconnecting to radio…</string>
 <!--    <string name="notif_text_radio_stopped">The radio app is not playing anymore, you should replay it. As a default, the selected GLZ station will be used</string>-->
     <!--    <string name="notif_text_6">Playing the current news</string>-->
 
