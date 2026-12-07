@@ -2,7 +2,7 @@ package com.shahartal.myquietchannel
 
 /** Pure retry decisions for the continuous radio mode. */
 internal object RadioRetryPolicy {
-    const val RETRY_INTERVAL_MS = 10_000L
+    const val RETRY_INTERVAL_MS = 5_000L
 
     fun shouldRetry(
         isOnline: Boolean,

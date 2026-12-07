@@ -23,12 +23,16 @@ jobs:
       - name: Grant execute permissions for gradlew
         run: chmod +x ./android/gradlew 
 
-      # - name: Build with Gradle
-      #   working-directory: ./android
-      #   run: ./gradlew build -x lintDebug # --info
+      - name: Build with Gradle
+        working-directory: ./android
+        run: ./gradlew build -x lintDebug # --info
 
-      # - name: Upload a Build Artifact
-        # uses: actions/upload-artifact@v4
-        # with:
-        #   name: app-debug.apk
-        #   path: android/app/build/intermediates/apk/debug/
+      - name: Run unit tests
+        working-directory: ./android
+        run: ./gradlew testDebugUnitTest
+
+      - name: Upload a Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug.apk
+          path: android/app/build/intermediates/apk/debug/
