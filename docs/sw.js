@@ -1,4 +1,4 @@
-const CACHE_NAME = 'myquietwave-static-v3';
+const CACHE_NAME = 'myquietwave-static-v4';
 const APP_SHELL = [
   './',
   './index.html',
@@ -19,6 +19,7 @@ const APP_SHELL = [
   './dist/radio.js',
   './dist/offline.js',
   './dist/app.js',
+  './dist/calendar.js',
 ];
 
 self.addEventListener('install', event => {

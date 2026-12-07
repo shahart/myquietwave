@@ -196,6 +196,63 @@ h1 {
     line-height: 1.7;
 }
 
+.calendar-card {
+    min-width: 0;
+}
+
+.calendar-status:empty {
+    display: none;
+}
+
+.calendar-credit {
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+#hebrewCalendar {
+    margin-top: 16px;
+    direction: rtl;
+    --fc-border-color: var(--border);
+    --fc-button-bg-color: var(--accent-2);
+    --fc-button-border-color: var(--accent-2);
+    --fc-button-hover-bg-color: #155760;
+    --fc-button-hover-border-color: #155760;
+    --fc-button-active-bg-color: #124b53;
+    --fc-today-bg-color: rgba(176, 75, 22, 0.10);
+    --fc-page-bg-color: transparent;
+    --fc-neutral-bg-color: rgba(255, 255, 255, 0.5);
+}
+
+#hebrewCalendar .fc-toolbar {
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#hebrewCalendar .fc-toolbar-title {
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+}
+
+#hebrewCalendar .fc-event-title {
+    white-space: normal;
+}
+
+@media (max-width: 520px) {
+    .calendar-card {
+        padding: 16px 10px;
+    }
+
+    #hebrewCalendar .fc-toolbar {
+        justify-content: center;
+    }
+
+    #hebrewCalendar .fc-toolbar-chunk {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+}
+
 .radio-controls {
     display: grid;
     gap: 12px;

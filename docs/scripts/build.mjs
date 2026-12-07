@@ -9,6 +9,7 @@ const entries = [
     'radio',
     'offline',
     'app',
+    'calendar',
 ];
 
 mkdirSync('dist', { recursive: true });

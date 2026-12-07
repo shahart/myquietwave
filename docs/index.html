@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Radio for Shabbat App 📻</title>
     <link rel="stylesheet" href="styles.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.22/index.global.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.22/locales-all.global.min.js" crossorigin="anonymous"></script>
 </head>
 
 <!-- Google tag (gtag.js) -->
@@ -96,6 +98,16 @@
                 <div class="footer-links">
                     <a href="links-shabbat.html"><span> דף הקישורים</span></a>
                 </div>
+            </article>
+        </section>
+
+        <section class="layout">
+            <article class="card calendar-card" aria-labelledby="calendarTitle">
+                <h2 id="calendarTitle">לוח שנה עברי</h2>
+                <p class="section-note">חגים, פרשת השבוע וראשי חודשים</p>
+                <p id="calendarStatus" class="section-note calendar-status" role="status" aria-live="polite"></p>
+                <div id="hebrewCalendar" aria-label="לוח שנה עברי"></div>
+                <p class="calendar-credit">נתוני לוח השנה באדיבות <a href="https://www.hebcal.com/" target="_blank" rel="noopener">Hebcal</a></p>
             </article>
         </section>
 
@@ -426,5 +438,6 @@
     <script src="dist/radio.js"></script>
     <script src="dist/offline.js"></script>
     <script src="dist/app.js"></script>
+    <script src="dist/calendar.js"></script>
 </body>
 </html>
