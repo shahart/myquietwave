@@ -8,7 +8,7 @@ let radioRetryTimeout = null;
 let lastRadioAttemptMs = null;
 let radioNetworkListenersRegistered = false;
 let ignoreNextRadioPause = false;
-const RADIO_RETRY_INTERVAL_MS = 10_000;
+const RADIO_RETRY_INTERVAL_MS = 5_000;
 
 function fetchOnAirXml(station) {
   const target = "http://glzxml.blob.core.windows.net/dalet/" + station + "-onair/onair.xml";

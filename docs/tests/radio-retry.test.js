@@ -13,8 +13,8 @@ test('continuous radio waits between retries', () => {
   const context = createBrowserContext();
   loadScript(context, 'js/radio.js');
 
-  assert.equal(context.shouldRetryRadio(true, false, 14_999, 5_000), false);
-  assert.equal(context.shouldRetryRadio(true, false, 15_000, 5_000), true);
+  assert.equal(context.shouldRetryRadio(true, false, 9_999, 5_000), false);
+  assert.equal(context.shouldRetryRadio(true, false, 10_000, 5_000), true);
 });
 
 test('continuous radio does not retry offline or while paused', () => {
