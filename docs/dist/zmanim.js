@@ -143,7 +143,7 @@ async function calc() {
   if (postfix.startsWith("latitude=")) {
     url2 += "&tzid=Asia/Jerusalem";
   }
-  const url3 = `https://www.hebcal.com/hebcal?v=1&cfg=json&F=on&myomi=on&nyomi=on&dty=on&dps=on&min=on&o=on&dw=on&yyomi=on&yys=on&dr1=on&dr3=on&dsm=on&dksa=on&ahsy=on&dshl=on&dcc=on&dpa=on&start=` + formattedDate + `&end=` + formattedDate;
+  const url3 = `https://www.hebcal.com/hebcal?v=1&cfg=json&F=on&myomi=on&nyomi=on&dty=on&dps=on&min=on&o=on&dw=on&yyomi=on&yys=on&dr1=on&dr3=on&dsm=on&dksa=on&ahsy=on&dshl=on&dcc=on&dpa=on&dtn=on&start=` + formattedDate + `&end=` + formattedDate;
   document.getElementById("fast").innerHTML = "";
   document.getElementById("special").innerHTML = "";
   document.getElementById("roshchodesh").innerHTML = "";
@@ -351,6 +351,8 @@ async function calc() {
           ttip += "\u05E0'\u05DA \u05D9\u05D5\u05DE\u05D9: " + resp3.items[i].hebrew + "\n";
         } else if (resp3.items[i].category === "dailyPsalms") {
           ttip += "\u05EA\u05D4\u05DC\u05D9\u05DD \u05D9\u05D5\u05DE\u05D9: " + resp3.items[i].hebrew + "\n";
+        } else if (resp3.items[i].category === "tanyaYomi") {
+          ttip += "\u05EA\u05E0\u05D9\u05D0 \u05D9\u05D5\u05DE\u05D9: " + resp3.items[i].hebrew + "\n";
         } else if (resp3.items[i].category === "tanakhYomi") {
           ttip += "\u05EA\u05E0'\u05DA \u05D9\u05D5\u05DE\u05D9: " + resp3.items[i].memo + " - " + resp3.items[i].hebrew + "\n";
         } else if (resp3.items[i].category === "omer") {

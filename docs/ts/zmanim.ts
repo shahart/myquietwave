@@ -145,7 +145,7 @@ async function calc() {
         url2 += "&tzid=Asia/Jerusalem";
     }
 
-    const url3 = `https://www.hebcal.com/hebcal?v=1&cfg=json&F=on&myomi=on&nyomi=on&dty=on&dps=on&min=on&o=on&dw=on&yyomi=on&yys=on&dr1=on&dr3=on&dsm=on&dksa=on&ahsy=on&dshl=on&dcc=on&dpa=on&start=` + formattedDate + `&end=` + formattedDate;
+    const url3 = `https://www.hebcal.com/hebcal?v=1&cfg=json&F=on&myomi=on&nyomi=on&dty=on&dps=on&min=on&o=on&dw=on&yyomi=on&yys=on&dr1=on&dr3=on&dsm=on&dksa=on&ahsy=on&dshl=on&dcc=on&dpa=on&dtn=on&start=` + formattedDate + `&end=` + formattedDate;
 
     document.getElementById('fast').innerHTML = '';
     document.getElementById('special').innerHTML = '';
@@ -424,6 +424,9 @@ async function calc() {
                 }
                 else if (resp3.items[i].category === 'dailyPsalms') {
                     ttip += "תהלים יומי: " + resp3.items[i].hebrew + "\n";
+                }
+                else if (resp3.items[i].category === 'tanyaYomi') {
+                    ttip += "תניא יומי: " + resp3.items[i].hebrew + "\n";
                 }
                 else if (resp3.items[i].category === 'tanakhYomi') {
                     ttip += "תנ'ך יומי: " + resp3.items[i].memo + " - " + resp3.items[i].hebrew + "\n";
