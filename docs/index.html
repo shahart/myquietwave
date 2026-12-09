@@ -20,6 +20,7 @@
 </script>
 
 <body>
+    <button id="bookmarks-button" class="bookmarks-button" type="button" aria-haspopup="dialog" aria-controls="bookmarks-dialog">סימניות</button>
     <main class="page">
         <section class="hero">
             <div class="hero-top">
@@ -103,10 +104,10 @@
 
         <section class="layout">
             <article class="card calendar-card" aria-labelledby="calendarTitle">
-                <h2 id="calendarTitle">לוח שנה עברי</h2>
+                <h2 id="calendarTitle"> לוח שנה 📅</h2>
                 <p class="section-note">חגים, פרשת השבוע וראשי חודשים</p>
                 <p id="calendarStatus" class="section-note calendar-status" role="status" aria-live="polite"></p>
-                <div id="hebrewCalendar" aria-label="לוח שנה עברי"></div>
+                <div id="hebrewCalendar" aria-label="לוח שנה"></div>
                 <p class="calendar-credit">נתוני לוח השנה באדיבות <a href="https://www.hebcal.com/" target="_blank" rel="noopener">Hebcal</a></p>
             </article>
         </section>
@@ -132,7 +133,7 @@
             </article>
 
             <article class="card">
-                <h2>מיקום </h2>
+                <h2> מיקום 📍</h2>
                 <div class="location-row">
                     <div>
                         <label class="field-label" for="locationSelect">רשימת מיקומים</label>
@@ -368,7 +369,7 @@
             </article>
 
             <article class="card">
-                <h2>יומן יומי</h2>
+                <h2>יומן שבועי</h2>
                 <div class="stack">
                     <div class="info-block">
                         <p class="section-note">
@@ -392,7 +393,7 @@
 
         <section class="layout grid two-up">
             <article class="card">
-                <h2>סידורים לקראת שבת</h2>
+                <h2> סידורים לקראת שבת 📝</h2>
                 <p class="section-note">רשום כאן משימות או תזכורות סביב שבת </p>
                 <textarea rows="4" id="todo">שעון שבת</textarea>
             </article>
@@ -405,6 +406,14 @@
             </article>
         </section>
     </main>
+
+    <dialog id="bookmarks-dialog" class="bookmarks-dialog" aria-labelledby="bookmarks-title">
+        <div class="bookmarks-dialog-header">
+            <h2 id="bookmarks-title">סימניות</h2>
+            <button id="close-bookmarks-button" class="buttonSecondary buttonIcon" type="button" aria-label="סגירת הסימניות">✕</button>
+        </div>
+        <ul id="bookmark-list" class="bookmark-list"></ul>
+    </dialog>
 
     <dialog id="haftarahConnectionDialog" class="content-dialog" aria-labelledby="haftarahConnectionTitle">
         <div class="dialog-header">

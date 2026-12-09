@@ -11,7 +11,7 @@ function updateClock() {
     const seconds = now.getSeconds();
     const formattedTime = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
     document.getElementById('clock').innerHTML = "🕰️ " + formattedTime + "<br>" +
-        Intl.DateTimeFormat().resolvedOptions().timeZone + "<br>offset (Hours) " +
+        Intl.DateTimeFormat().resolvedOptions().timeZone + "<br>היסט (בשעות) " +
         new Date().getTimezoneOffset() / -60;
 }
 

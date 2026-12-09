@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', (event) => {
+    setupBookmarks();
     const dropdown = document.getElementById('locationSelect');
     const otherInput = document.getElementById('otherLocation');
 
@@ -37,6 +38,46 @@ document.addEventListener('DOMContentLoaded', (event) => {
         if (event.target === haftarahArticleDialog) closeHaftarahArticle();
     });
 })
+
+function setupBookmarks() {
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('.card')).filter((card) => {
+        const title = card.querySelector('h2, h3')?.textContent?.trim();
+        return title !== 'קישורים מהירים' && title !== 'טיפ מהיר';
+    });
+    const dialog = document.getElementById('bookmarks-dialog') as HTMLDialogElement;
+    const list = document.getElementById('bookmark-list');
+
+    cards.forEach((card, index) => {
+        card.id = `card-bookmark-${index}`;
+        card.classList.add('bookmarkable-card');
+    });
+
+    const refreshList = () => {
+        list.replaceChildren();
+        for (const card of cards) {
+            const item = document.createElement('li');
+            const link = document.createElement('button');
+            link.type = 'button';
+            link.className = 'bookmark-link';
+            link.textContent = card.querySelector('h2, h3')?.textContent?.trim() || 'כרטיס';
+            link.addEventListener('click', () => {
+                dialog.close();
+                card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+            item.append(link);
+            list.append(item);
+        }
+    };
+
+    document.getElementById('bookmarks-button').addEventListener('click', () => {
+        refreshList();
+        dialog.showModal();
+    });
+    document.getElementById('close-bookmarks-button').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) dialog.close();
+    });
+}
 
 function openHaftarahArticle() {
     showHaftarahArticle();

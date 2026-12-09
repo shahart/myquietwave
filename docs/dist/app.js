@@ -1,4 +1,5 @@
 document.addEventListener("DOMContentLoaded", (event) => {
+  setupBookmarks();
   const dropdown = document.getElementById("locationSelect");
   const otherInput = document.getElementById("otherLocation");
   document.getElementById("radioButton").addEventListener("click", listenToNextNews);
@@ -32,6 +33,42 @@ document.addEventListener("DOMContentLoaded", (event) => {
     if (event2.target === haftarahArticleDialog) closeHaftarahArticle();
   });
 });
+function setupBookmarks() {
+  const cards = Array.from(document.querySelectorAll(".card")).filter((card) => {
+    const title = card.querySelector("h2, h3")?.textContent?.trim();
+    return title !== "\u05E7\u05D9\u05E9\u05D5\u05E8\u05D9\u05DD \u05DE\u05D4\u05D9\u05E8\u05D9\u05DD" && title !== "\u05D8\u05D9\u05E4 \u05DE\u05D4\u05D9\u05E8";
+  });
+  const dialog = document.getElementById("bookmarks-dialog");
+  const list = document.getElementById("bookmark-list");
+  cards.forEach((card, index) => {
+    card.id = `card-bookmark-${index}`;
+    card.classList.add("bookmarkable-card");
+  });
+  const refreshList = () => {
+    list.replaceChildren();
+    for (const card of cards) {
+      const item = document.createElement("li");
+      const link = document.createElement("button");
+      link.type = "button";
+      link.className = "bookmark-link";
+      link.textContent = card.querySelector("h2, h3")?.textContent?.trim() || "\u05DB\u05E8\u05D8\u05D9\u05E1";
+      link.addEventListener("click", () => {
+        dialog.close();
+        card.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      item.append(link);
+      list.append(item);
+    }
+  };
+  document.getElementById("bookmarks-button").addEventListener("click", () => {
+    refreshList();
+    dialog.showModal();
+  });
+  document.getElementById("close-bookmarks-button").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+}
 function openHaftarahArticle() {
   showHaftarahArticle();
 }

@@ -172,6 +172,63 @@ h1 {
     backdrop-filter: blur(8px);
 }
 
+.bookmarkable-card {
+    position: relative;
+    scroll-margin-top: 1rem;
+}
+
+.bookmarks-button {
+    position: fixed;
+    inset-block-start: max(1rem, env(safe-area-inset-top));
+    left: max(1rem, env(safe-area-inset-left));
+    z-index: 20;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--accent-2);
+    color: white;
+    box-shadow: var(--shadow);
+    font: inherit;
+    cursor: pointer;
+}
+
+.bookmarks-dialog {
+    width: min(90vw, 480px);
+    max-height: min(80vh, 640px);
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--panel);
+    color: inherit;
+    box-shadow: var(--shadow);
+}
+
+.bookmarks-dialog::backdrop {
+    background: rgb(20 30 34 / 45%);
+}
+
+.bookmarks-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.bookmarks-dialog-header h2 { margin: 0; }
+.bookmark-list { display: grid; gap: 8px; padding: 0; list-style: none; }
+.bookmark-link {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--panel);
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+}
+.bookmark-link:hover { border-color: var(--accent-2); }
+
 .card.strong {
     background: linear-gradient(180deg, var(--panel-strong), rgba(255, 250, 244, 0.94));
 }
@@ -426,6 +483,12 @@ button:disabled {
     direction: ltr;
     unicode-bidi: plaintext;
     word-break: break-word;
+}
+
+#haftarah,
+#haftarahS,
+#clock {
+    text-align: right;
 }
 
 .image-row {
