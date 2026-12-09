@@ -31,6 +31,14 @@ jobs:
         working-directory: ./android
         run: ./gradlew testDebugUnitTest
 
+      - name: Run instrumented tests
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_6
+          script: cd android && ./gradlew connectedDebugAndroidTest
+
       - name: Upload a Build Artifact
         uses: actions/upload-artifact@v6
         with:
