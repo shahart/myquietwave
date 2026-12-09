@@ -81,4 +81,11 @@
     <string name="radioPlayer">Ignorer le champ \'Prochain journal\'\n      Écouter la radio en continu</string>
     <string name="instructions2">Vous pouvez aussi écouter la radio maintenant</string>
 
+    <string name="hebrew_calendar">Calendrier</string>
+    <string name="hebrew_calendar_loading">Chargement des événements…</string>
+    <string name="hebrew_calendar_empty">Aucun événement pour cette date</string>
+    <string name="hebrew_calendar_error">Impossible de charger le calendrier</string>
+    <string name="calendar_today">Aujourd’hui</string>
+    <string name="hebrew_calendar_special_event">Événement spécial</string>
+    <string name="calendar_selected">Sélectionné</string>
 </resources>

@@ -307,4 +307,11 @@
         <item>IN-Surat</item>
     </string-array>
 
+    <string name="hebrew_calendar">የቀን መቁጠሪያ</string>
+    <string name="hebrew_calendar_loading">ክስተቶችን በመጫን ላይ…</string>
+    <string name="hebrew_calendar_empty">ለዚህ ቀን ክስተቶች የሉም</string>
+    <string name="hebrew_calendar_error">የቀን መቁጠሪያውን መጫን አልተቻለም</string>
+    <string name="calendar_today">ዛሬ</string>
+    <string name="hebrew_calendar_special_event">ልዩ ክስተት</string>
+    <string name="calendar_selected">ተመርጧል</string>
 </resources>

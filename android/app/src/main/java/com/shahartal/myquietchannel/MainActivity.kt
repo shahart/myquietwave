@@ -20,6 +20,7 @@ import android.os.Build
 import android.os.Bundle
 import android.text.SpannableString
 import android.text.Spanned
+import android.text.method.LinkMovementMethod
 import android.text.style.UnderlineSpan
 import android.util.Log
 import android.view.Gravity
@@ -69,6 +70,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.offsetAt
 import java.time.DayOfWeek
+import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import kotlin.time.Clock
@@ -113,6 +115,9 @@ class MainActivity : ComponentActivity() {
     private lateinit var displayCache: DisplayCache
 
     private var isServiceRunning = false
+    private var selectedCalendarDate: LocalDate = LocalDate.now()
+    private var upcomingCalendarWeekStart: LocalDate = LocalDate.now()
+    private var upcomingCalendarEventDates: Set<LocalDate> = emptySet()
 
     private lateinit var statusText: TextView
     private lateinit var shabesText: TextView
@@ -529,6 +534,82 @@ class MainActivity : ComponentActivity() {
         }
         mainViewModel.fetchZmanim(query)
     }
+    private fun setupHebrewCalendar() {
+        binding.hebrewCalendarView.setOnDateChangeListener { _, year, month, dayOfMonth ->
+            selectCalendarDate(LocalDate.of(year, month + 1, dayOfMonth))
+        }
+        binding.hebrewCalendarTodayButton.setOnClickListener {
+            selectCalendarDate(LocalDate.now(), updateCalendarView = true)
+        }
+        loadUpcomingCalendarWeek()
+        loadCalendarEvents(selectedCalendarDate)
+    }
+
+    internal fun selectCalendarDate(date: LocalDate, updateCalendarView: Boolean = false) {
+        if (updateCalendarView) {
+            binding.hebrewCalendarView.date = date.atStartOfDay(ZoneId.systemDefault())
+                .toInstant().toEpochMilli()
+        }
+        if (date == selectedCalendarDate) return
+        selectedCalendarDate = date
+        renderUpcomingCalendarWeek(upcomingCalendarWeekStart)
+        loadCalendarEvents(date)
+    }
+
+    private fun loadUpcomingCalendarWeek() {
+        val startDate = upcomingCalendarWeekStart
+        val endDate = startDate.plusDays(6)
+        lifecycleScope.launch {
+            runCatching {
+                withContext(Dispatchers.IO) {
+                    hebcalRepository.calendarRange(startDate.toString(), endDate.toString()).items
+                }
+            }.onSuccess { items ->
+                upcomingCalendarEventDates = CalendarPresentation.eventDates(items, startDate, endDate)
+                renderUpcomingCalendarWeek(startDate)
+            }.onFailure { error ->
+                Log.e("myquietwave", "Failed to load upcoming Hebrew calendar events", error)
+            }
+        }
+    }
+
+    private fun renderUpcomingCalendarWeek(startDate: LocalDate) {
+        CalendarWeekStrip.render(
+            context = this,
+            container = binding.hebrewCalendarWeek,
+            startDate = startDate,
+            eventDates = upcomingCalendarEventDates,
+            selectedDate = selectedCalendarDate,
+            layoutDirection = resources.configuration.layoutDirection,
+            onDateSelected = { selectCalendarDate(it, updateCalendarView = true) },
+        )
+    }
+
+    private fun loadCalendarEvents(date: LocalDate) {
+        binding.hebrewCalendarDate.text = CalendarPresentation.formatDate(date)
+        binding.hebrewCalendarEvents.setText(R.string.hebrew_calendar_loading)
+        lifecycleScope.launch {
+            runCatching {
+                withContext(Dispatchers.IO) { hebcalRepository.calendar(date.toString()).items }
+            }.onSuccess { items ->
+                if (date != selectedCalendarDate) return@onSuccess
+                val events = CalendarPresentation.eventsForDate(items, date)
+                if (events.isEmpty()) {
+                    binding.hebrewCalendarEvents.setText(R.string.hebrew_calendar_empty)
+                    binding.hebrewCalendarEvents.movementMethod = null
+                } else {
+                    binding.hebrewCalendarEvents.text = CalendarEventText.build(events, ::openUrl)
+                    binding.hebrewCalendarEvents.setLinkTextColor(ContextCompat.getColor(this@MainActivity, R.color.link_text))
+                    binding.hebrewCalendarEvents.movementMethod = LinkMovementMethod.getInstance()
+                }
+            }.onFailure { error ->
+                if (date != selectedCalendarDate) return@onFailure
+                Log.e("myquietwave", "Failed to load Hebrew calendar events", error)
+                binding.hebrewCalendarEvents.setText(R.string.hebrew_calendar_error)
+            }
+        }
+    }
+
     fun fetchParasha() { // }: String {
         lifecycleScope.launch {
             try {
@@ -706,7 +787,7 @@ class MainActivity : ComponentActivity() {
         val cachedParasha = ParashaCache.currentValue(displayCache)
         if (cachedParasha == null) {
             AlertDialog.Builder(this)
-                .setMessage("error loading data")
+                .setMessage("warn. error loading parasha data")
                 .setPositiveButton(android.R.string.ok, null)
                 .show()
             return
@@ -894,6 +975,7 @@ class MainActivity : ComponentActivity() {
         setContentView(binding.root)
         applySystemBarInsets()
         initializeViewReferences()
+        setupHebrewCalendar()
         settingsRepository = SettingsRepository(
             getSharedPreferences(SettingsRepository.PREFERENCES_NAME, MODE_PRIVATE)
         )

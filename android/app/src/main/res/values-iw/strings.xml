@@ -84,4 +84,11 @@
     <string name="radioPlayer">התעלם מהשדה \'שעות החדשות הבאות\'\n   נגן את הרדיו ברצף וללא הפסקה</string>
     <string name="instructions2">תוכל גם לנגן את הרדיו כבר עכשיו</string>
 
+    <string name="hebrew_calendar">לוח שנה</string>
+    <string name="hebrew_calendar_loading">טוען אירועים…</string>
+    <string name="hebrew_calendar_empty">אין אירועים לתאריך הזה</string>
+    <string name="hebrew_calendar_error">לא הצלחנו לטעון את לוח השנה</string>
+    <string name="calendar_today">היום</string>
+    <string name="hebrew_calendar_special_event">אירוע מיוחד</string>
+    <string name="calendar_selected">נבחר</string>
 </resources>

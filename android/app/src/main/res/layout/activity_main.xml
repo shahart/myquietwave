@@ -620,7 +620,70 @@
 
 
         </LinearLayout>
-		
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_panel_surface"
+            android:elevation="4dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/hebrew_calendar"
+                android:textAlignment="center"
+                android:textColor="@color/heading_text"
+                android:textSize="20sp" />
+
+            <Button
+                android:id="@+id/hebrewCalendarTodayButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_button_secondary"
+                android:text="@string/calendar_today"
+                android:textAllCaps="false"
+                android:textColor="@color/button_text_dark" />
+
+            <LinearLayout
+                android:id="@+id/hebrewCalendarWeek"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:orientation="horizontal" />
+
+            <CalendarView
+                android:id="@+id/hebrewCalendarView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:firstDayOfWeek="1" />
+
+            <TextView
+                android:id="@+id/hebrewCalendarDate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="@color/heading_text"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/hebrewCalendarEvents"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:text="@string/hebrew_calendar_loading"
+                android:textColor="@color/body_text"
+                android:textSize="16sp" />
+        </LinearLayout>
+
         <TextView
             android:id="@+id/textViewPad25"
             android:layout_width="match_parent"

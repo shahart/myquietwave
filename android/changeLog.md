@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3
+
+Add calendar
+
 ## 2.2
 
 Radio offline support

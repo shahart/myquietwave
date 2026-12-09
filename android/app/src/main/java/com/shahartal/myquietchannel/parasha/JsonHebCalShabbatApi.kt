@@ -35,6 +35,9 @@ interface JsonHebCalShabbatApi {
     suspend fun getDafYomi(@Query("start") start: String,
                            @Query("end") end: String): HebCal
 
+    @GET("hebcal?cfg=json&v=1&i=on&maj=on&min=on&nx=on&mf=on&ss=on&mod=on&s=on&d=on&lg=he-x-NoNikud")
+    suspend fun getCalendar(@Query("start") start: String, @Query("end") end: String): HebCal
+
     
     @GET("zmanim?cfg=json")
     suspend fun getZmanimPerCity(@Query("city") city: String, @Query("ue") ue: String): HebCalZmanimModel

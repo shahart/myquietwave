@@ -94,6 +94,26 @@ class HebcalApiTest {
     }
 
     @Test
+    fun calendarRequestUsesIsraeliHebrewFeedAndParsesEvents() = runBlocking {
+        server.enqueue(jsonResponse("""
+            {"items":[
+              {"title":"Hanukkah","date":"2026-12-10","category":"holiday","hebrew":"חנוכה"},
+              {"title":"Parashat Vayeshev","date":"2026-12-10","category":"parashat","hebrew":"פרשת וישב"}
+            ]}
+        """))
+        val api = RetrofitInstance.createApi(server.url("/").toString())
+
+        val response = api.getCalendar("2026-12-10", "2026-12-16")
+
+        assertEquals(
+            "/hebcal?cfg=json&v=1&i=on&maj=on&min=on&nx=on&mf=on&ss=on&mod=on&s=on&d=on" +
+                "&lg=he-x-NoNikud&start=2026-12-10&end=2026-12-16",
+            server.takeRequest().path,
+        )
+        assertEquals(listOf("חנוכה", "פרשת וישב"), response.items.map { it.hebrew })
+    }
+
+    @Test
     fun yomTovPayloadParsesTheFirstReadingOfItsLeyning() = runBlocking {
         server.enqueue(jsonResponse("""
             {"items":[{"category":"holiday","subcat":"major","title":"Sukkot I","date":"2026-09-26","hebrew":"סוכות יום א׳","yomtov":true,"leyning":{"1":"Leviticus 22:26-23:44","2":"Leviticus 23:1-8","haftarah":"Zechariah 14:1-21"}}]}

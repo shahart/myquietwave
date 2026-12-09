@@ -7,6 +7,8 @@ import java.time.LocalDate
 
 internal interface HebcalRepository {
     suspend fun dailyLearning(isoDate: String): HebCal
+    suspend fun calendar(isoDate: String): HebCal
+    suspend fun calendarRange(startIsoDate: String, endIsoDate: String): HebCal
 
     /**
      * The range matters here too: without it the shabbat endpoint answers with whatever week
@@ -26,6 +28,11 @@ internal class NetworkHebcalRepository(
     }
 
     override suspend fun dailyLearning(isoDate: String): HebCal = api.getDafYomi(isoDate, isoDate)
+
+    override suspend fun calendar(isoDate: String): HebCal = api.getCalendar(isoDate, isoDate)
+
+    override suspend fun calendarRange(startIsoDate: String, endIsoDate: String): HebCal =
+        api.getCalendar(startIsoDate, endIsoDate)
 
     override suspend fun parasha(today: LocalDate): HebCal =
         api.getShabbatPerCity("IL-Jerusalem", "off", today.toString(), endOfShabbatWindow(today))

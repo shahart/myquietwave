@@ -7,6 +7,13 @@
     <!-- keep in mind to not translate the hebCal constants for fixed locations -->
 
     <string name="app_name">My quiet wave</string>
+    <string name="hebrew_calendar">Calendar</string>
+    <string name="hebrew_calendar_loading">Loading events…</string>
+    <string name="hebrew_calendar_empty">No events for this date</string>
+    <string name="hebrew_calendar_error">Unable to load the calendar</string>
+    <string name="calendar_today">Today</string>
+    <string name="hebrew_calendar_special_event">Special event</string>
+    <string name="calendar_selected">Selected</string>
     <string name="appName">My quiet wave</string>
     <string name="title_name">My quiet wave 📻</string>
 

@@ -80,4 +80,11 @@
     <string name="radioPlayer">Игнорировать поле \'Ближайшие новости\'\n      Непрерывно воспроизводить радио</string>
     <string name="instructions2">Также можно включить радио прямо сейчас</string>
 
+    <string name="hebrew_calendar">Календарь</string>
+    <string name="hebrew_calendar_loading">Загрузка событий…</string>
+    <string name="hebrew_calendar_empty">На эту дату событий нет</string>
+    <string name="hebrew_calendar_error">Не удалось загрузить календарь</string>
+    <string name="calendar_today">Сегодня</string>
+    <string name="hebrew_calendar_special_event">Особое событие</string>
+    <string name="calendar_selected">Выбрано</string>
 </resources>
