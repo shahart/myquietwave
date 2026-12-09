@@ -1,4 +1,9 @@
 <resources>
+    <string name="bookmarks">ዕልባቶች</string>
+    <string name="bookmark_radio">ሬዲዮ</string>
+    <string name="bookmark_shabbat_details">የሻባት ሰዓቶች እና ዕለታዊ ትምህርት</string>
+    <string name="bookmark_calendar">የዕብራይስጥ ቀን መቁጠሪያ</string>
+    <string name="bookmark_todo">የሻባት ዝርዝር</string>
 
     <!--string name="APP Name">com.shahartal.myquietchannel</string>
     <string name="PLAY_TITLE">የእኔ ጸጥታ ሞገድ</string>

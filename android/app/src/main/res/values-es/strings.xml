@@ -1,4 +1,9 @@
 <resources>
+    <string name="bookmarks">Marcadores</string>
+    <string name="bookmark_radio">Radio</string>
+    <string name="bookmark_shabbat_details">Horarios de Shabat y estudio diario</string>
+    <string name="bookmark_calendar">Calendario hebreo</string>
+    <string name="bookmark_todo">Lista para Shabat</string>
 
     <string name="app_name">Mi ola silenciosa</string>
     <string name="appName">Mi ola silenciosa</string>

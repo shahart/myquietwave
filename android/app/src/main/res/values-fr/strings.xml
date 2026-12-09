@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="bookmarks">Favoris</string>
+    <string name="bookmark_radio">Radio</string>
+    <string name="bookmark_shabbat_details">Horaires de Chabbat et étude quotidienne</string>
+    <string name="bookmark_calendar">Calendrier hébraïque</string>
+    <string name="bookmark_todo">Liste pour Chabbat</string>
 
     <string name="app_name">Ma vague silencieuse</string>
     <string name="appName">Ma vague silencieuse</string>

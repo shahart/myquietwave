@@ -19,6 +19,8 @@ These instructions apply only to the current Android app in `android/` and the c
 
 Use standard language conventions and match nearby code. Kotlin classes use `PascalCase`, methods and properties use `camelCase`, and Android resource names use `snake_case`. Keep changes focused and update generated `docs/dist` scripts when changing website TypeScript.
 
+When adding or changing user-facing Android strings, update the default `values/strings.xml` and every existing locale file (`values-am`, `values-es`, `values-fr`, `values-iw`, and `values-ru`) with translated text. Do not rely on the default English value as a fallback for supported locales.
+
 ## Testing
 
 Add or update Android JUnit 4 or instrumentation tests for behavior changes in the Android app. Add or update Node.js tests under `docs/tests` when changing website logic.

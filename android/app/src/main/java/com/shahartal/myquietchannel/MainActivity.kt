@@ -8,6 +8,7 @@ import android.app.NotificationManager
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Rect
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
@@ -240,6 +241,36 @@ class MainActivity : ComponentActivity() {
         stationsSpinner = binding.editTextStationSpinner
         editTextLocation = binding.editTextLocation
         radioPlayer = binding.radioCheckbox
+    }
+
+    private fun setupBookmarks() {
+        val labels = arrayOf(
+            getString(R.string.bookmark_radio),
+            getString(R.string.bookmark_shabbat_details),
+            getString(R.string.bookmark_calendar),
+            getString(R.string.bookmark_todo),
+        )
+        val targets = listOf(
+            binding.toggleButton,
+            binding.detailsSection,
+            binding.hebrewCalendarView,
+            binding.textViewTodoLabel,
+        )
+
+        binding.bookmarksButton.setOnClickListener {
+            AlertDialog.Builder(this)
+                .setTitle(R.string.bookmarks)
+                .setItems(labels) { dialog, which ->
+                    dialog.dismiss()
+                    val target = targets[which]
+                    val targetBounds = Rect()
+                    target.getDrawingRect(targetBounds)
+                    binding.mainScrollView.offsetDescendantRectToMyCoords(target, targetBounds)
+                    binding.mainScrollView.smoothScrollTo(0, targetBounds.top)
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+        }
     }
 
     private fun updateServiceUi() {
@@ -975,6 +1006,7 @@ class MainActivity : ComponentActivity() {
         setContentView(binding.root)
         applySystemBarInsets()
         initializeViewReferences()
+        setupBookmarks()
         setupHebrewCalendar()
         settingsRepository = SettingsRepository(
             getSharedPreferences(SettingsRepository.PREFERENCES_NAME, MODE_PRIVATE)

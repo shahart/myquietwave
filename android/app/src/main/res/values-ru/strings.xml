@@ -1,4 +1,9 @@
 <resources>
+    <string name="bookmarks">Закладки</string>
+    <string name="bookmark_radio">Радио</string>
+    <string name="bookmark_shabbat_details">Время Шаббата и ежедневное обучение</string>
+    <string name="bookmark_calendar">Еврейский календарь</string>
+    <string name="bookmark_todo">Список дел к Шаббату</string>
 
     <string name="app_name">Моя тихая волна</string>
     <string name="appName">Моя тихая волна</string>

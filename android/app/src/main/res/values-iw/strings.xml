@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="bookmarks">סימניות</string>
+    <string name="bookmark_radio">שידור</string>
+    <string name="bookmark_shabbat_details">זמני שבת ולימוד יומי</string>
+    <string name="bookmark_calendar">לוח שנה עברי</string>
+    <string name="bookmark_todo">סידורים לשבת</string>
 
     <string name="app_name">הגל השקט שלי</string>
     <string name="appName">הגל השקט שלי</string>

@@ -1,4 +1,9 @@
 <resources>
+    <string name="bookmarks">Bookmarks</string>
+    <string name="bookmark_radio">Radio</string>
+    <string name="bookmark_shabbat_details">Shabbat times and daily learning</string>
+    <string name="bookmark_calendar">Hebrew calendar</string>
+    <string name="bookmark_todo">Shabbat checklist</string>
 
     <!--string name="APP Name">com.shahartal.myquietchannel</string>
     <string name="PLAY_TITLE">My quiet wave</string>
